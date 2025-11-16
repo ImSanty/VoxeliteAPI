@@ -19,3 +19,5 @@ Thumbs.db
 coverage/
 dist/
 .tmp/
+
+README.md
