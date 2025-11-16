@@ -1,0 +1,61 @@
+{
+  "Modpack": {
+    "loadder": {
+      "minecraft_version": "1.21.1",
+      "loadder_type": "neoforge",
+      "loadder_version": "21.1.174"
+    },
+    "verify": true,
+    "ignored": [
+      "config",
+      "essential",
+      "logs",
+      "saves",
+      "schematics",
+      "screenshots",
+      "shaderpacks",
+      "W-OVERFLOW",
+      "options.txt",
+      "optionsof.txt"
+    ],
+    "whitelist": [],
+    "whitelistActive": false,
+    "status": {
+      "nameServer": "Server",
+      "ip": "mcserver.minehost.pro",
+      "port": 25707
+    }
+  },
+  "Vanilla": {
+    "loadder": {
+      "minecraft_version": "latest_release",
+      "loadder_type": "none",
+      "loadder_version": "none"
+    },
+    "verify": false,
+    "ignored": [],
+    "whitelist": ["ImSanty"],
+    "whitelistActive": true,
+    "status": {
+      "nameServer": "Server",
+      "ip": "mcserver.minehost.pro",
+      "port": 25707
+    }
+  },
+  "Snapshot": {
+    "loadder": {
+      "minecraft_version": "latest_snapshot",
+      "loadder_type": "none",
+      "loadder_version": "none"
+    },
+    "verify": false,
+    "ignored": [],
+    "whitelist": ["ImSanty"],
+    "whitelistActive": true,
+    "status": {
+      "nameServer": "Server",
+      "ip": "mcserver.minehost.pro",
+      "port": 25707
+    }
+  }
+}
