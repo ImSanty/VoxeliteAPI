@@ -10,7 +10,7 @@ VoxeliteAPI ships the static resources and JSON endpoints consumed by the Voxeli
 
 ## Quick start
 1. Install dependencies: `npm install`.
-2. Copy the sample environment file: `cp .env.example .env` and amend as needed.
+2. Copy the sample environment file (e.g. `cp .env.example .env` on macOS/Linux or `copy .env.example .env` on Windows) and amend as needed.
 3. Launch the API in watch mode: `npm run dev`.
 4. Open `http://localhost:3000/v1/healthz` (or adjust for your `BASE_PATH`) to verify the process is up.
 
@@ -35,6 +35,7 @@ For production runs use `npm start` (after `npm ci --omit=dev`).
 - Add or adjust folders under `launcher/files/instances/<InstanceName>` to deliver new distributions.
 - Update `launcher/config/instances.json` to mirror the metadata previously handled in `php/instances.php` (whitelists, loader details, ignored folders, etc.).
 - The API automatically reloads the JSON metadata whenever the file timestamp changes; no restart is required after edits.
+- Legacy PHP scripts are no longer required at runtime—the Express handlers return the same payloads directly.
 
 ## Docker and Dokploy
 An optimised Alpine based image is provided via the root `Dockerfile`.
