@@ -36,9 +36,8 @@
     "whitelist": ["ImSanty"],
     "whitelistActive": true,
     "status": {
-      "nameServer": "Server",
-      "ip": "mcserver.minehost.pro",
-      "port": 25707
+      "ip": "hypixel.net",
+      "port": 25565
     }
   },
   "Snapshot": {
@@ -52,9 +51,8 @@
     "whitelist": ["ImSanty"],
     "whitelistActive": true,
     "status": {
-      "nameServer": "Server",
-      "ip": "mcserver.minehost.pro",
-      "port": 25707
+      "ip": "hypixel.net",
+      "port": 25565
     }
   }
 }
