@@ -22,8 +22,8 @@
     "whitelistActive": false,
     "status": {
       "nameServer": "Server",
-      "ip": "mcserver.minehost.pro",
-      "port": 25707
+      "ip": "mc.hypixel.net",
+      "port": 25565
     }
   },
   "Vanilla": {
