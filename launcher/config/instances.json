@@ -21,8 +21,7 @@
     "whitelist": [],
     "whitelistActive": false,
     "status": {
-      "nameServer": "Server",
-      "ip": "mc.hypixel.net",
+      "ip": "play.cubecraft.net",
       "port": 25565
     }
   },
