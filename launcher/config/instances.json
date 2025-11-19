@@ -36,7 +36,7 @@
     "whitelist": ["ImSanty"],
     "whitelistActive": true,
     "status": {
-      "ip": "hypixel.net",
+      "ip": "mc.hypixel.net",
       "port": 25565
     }
   },
@@ -51,7 +51,7 @@
     "whitelist": ["ImSanty"],
     "whitelistActive": true,
     "status": {
-      "ip": "hypixel.net",
+      "ip": "mc.hypixel.net",
       "port": 25565
     }
   }
