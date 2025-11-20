@@ -3,7 +3,7 @@
     "loadder": {
       "minecraft_version": "1.21.1",
       "loadder_type": "neoforge",
-      "loadder_version": "21.1.174"
+      "loadder_version": "21.1.215"
     },
     "verify": true,
     "ignored": [
