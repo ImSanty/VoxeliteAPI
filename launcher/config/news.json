@@ -1,5 +1,11 @@
 [
   {
+    "title": "Actualización 1.0.4",
+    "content": "- Migracion de la API. \n - Normalizados metadatos de instancia. \n - Añadido soporte para nuevos endpoints de archivos y mejorada la construcción de URLs de descarga en paneles y utilidades.",
+    "author": "SantiAgüero",
+    "publish_date": "2025-11-16 18:42:00"
+  },
+  {
     "title": "Actualización 1.0.3",
     "content": "- Arreglos de UI. \n - Librerias actualizadas y problemas de vulnerabilidad arreglados. \n - Cambios hechos en la hotfix 1.0.2 revertidos. \n - Modpack actualizado a la version 1.1.0",
     "author": "SantiAgüero",
