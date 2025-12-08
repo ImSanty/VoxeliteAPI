@@ -1,5 +1,11 @@
 [
   {
+    "title": "Actualización 1.1.3",
+    "content": "- Integración completa de Discord Rich Presence: muestra el jugador y la instancia seleccionados en tu estado de Discord.\n- La presencia se actualiza automáticamente al cambiar de cuenta o instancia.\n- Nuevos módulos dedicados para gestión fiable del cliente RPC y seguimiento de contexto.\n- Corrección en el instalador de Forge: mejora el manejo de errores en copias de archivos bajo Windows.\n- Añadida dependencia discord-rpc y versión del launcher actualizada a 1.1.3.",
+    "author": "SantiAgüero",
+    "publish_date": "2025-12-08 00:00:00"
+  },
+  {
     "title": "Actualización 1.1.2",
     "content": "- Migración automática de la base de datos al iniciar el launcher (pasa del antiguo directorio databases/ a la ubicación correcta).\n- Se elimina automáticamente el directorio antiguo una vez completada la migración.\n- Resolución de rutas de la base de datos centralizada mediante nuevo handler IPC (más fiable en Windows, macOS y Linux).\n- Refactor completo del módulo de base de datos: código más limpio, legible y con serialización/deserialización mejorada.\n- Mejoras internas de estabilidad; sin cambios visibles en la interfaz.",
     "author": "SantiAgüero",
