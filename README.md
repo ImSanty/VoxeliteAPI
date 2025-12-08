@@ -16,6 +16,16 @@ VoxeliteAPI ships the static resources and JSON endpoints consumed by the Voxeli
 
 For production runs use `npm start` (after `npm ci --omit=dev`).
 
+## Local smoke test
+Before deploying, exercise the API endpoints locally:
+
+```bash
+# run this while the server is already listening on the given base URL
+API_BASE_URL=http://localhost:3000/v1 npm run test:api
+```
+
+The script hits `/healthz`, `/launcher/files`, a static config file, and (when available) the first instance/file download URL to make sure the main contract is still intact. Override `API_BASE_URL` if you expose the API on a different host or path.
+
 ## Runtime configuration
 | Variable    | Default | Purpose |
 | ----------- | ------- | ------- |
