@@ -1,9 +1,9 @@
 {
   "Modpack": {
     "loadder": {
-      "minecraft_version": "1.21.1",
-      "loadder_type": "neoforge",
-      "loadder_version": "21.1.215"
+      "minecraft_version": "1.20.1",
+      "loadder_type": "forge",
+      "loadder_version": "47.4.10"
     },
     "verify": true,
     "ignored": [
@@ -21,6 +21,32 @@
     "whitelist": [],
     "whitelistActive": false,
     "status": {
+      "ip": "ultra1.minehost.pro",
+      "port": 25432
+    }
+  },
+  "Modpack 1.21.1": {
+    "loadder": {
+      "minecraft_version": "1.21.1",
+      "loadder_type": "neoforge",
+      "loadder_version": "21.1.215"
+    },
+    "verify": true,
+    "ignored": [
+      "config",
+      "essential",
+      "logs",
+      "saves",
+      "schematics",
+      "screenshots",
+      "shaderpacks",
+      "W-OVERFLOW",
+      "options.txt",
+      "optionsof.txt"
+    ],
+    "whitelistActive": true,
+    "whitelist": ["ImSanty"],
+    "status": {
       "ip": "play.cubecraft.net",
       "port": 25565
     }
@@ -33,8 +59,8 @@
     },
     "verify": false,
     "ignored": [],
-    "whitelist": ["ImSanty"],
     "whitelistActive": true,
+    "whitelist": ["ImSanty"],
     "status": {
       "ip": "mc.hypixel.net",
       "port": 25565
@@ -48,8 +74,8 @@
     },
     "verify": false,
     "ignored": [],
-    "whitelist": ["ImSanty"],
     "whitelistActive": true,
+    "whitelist": ["ImSanty"],
     "status": {
       "ip": "test.minecraft.net",
       "port": 25565
