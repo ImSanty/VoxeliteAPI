@@ -1,7 +1,7 @@
 [
   {
     "title": "Actualización 1.1.3",
-    "content": "- Integración completa de Discord Rich Presence: muestra el jugador y la instancia seleccionados en tu estado de Discord.\n- La presencia se actualiza automáticamente al cambiar de cuenta o instancia.\n- Nuevos módulos dedicados para gestión fiable del cliente RPC y seguimiento de contexto.\n- Corrección en el instalador de Forge: mejora el manejo de errores en copias de archivos bajo Windows.\n- Añadida dependencia discord-rpc y versión del launcher actualizada a 1.1.3.",
+    "content": "- Integración completa de Discord Rich Presence: muestra el jugador y la instancia seleccionados en tu estado de Discord.\n- La presencia se actualiza automáticamente al cambiar de cuenta o instancia.\n- Nuevos módulos dedicados para gestión fiable del cliente RPC y seguimiento de contexto.\n- Corrección en el instalador de Forge, mejor manejo de errores en copias de archivos bajo Windows.",
     "author": "SantiAgüero",
     "publish_date": "2025-12-08 00:00:00"
   },
