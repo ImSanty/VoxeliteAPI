@@ -1,5 +1,11 @@
 [
   {
+    "title": "Actualización 1.1.1",
+    "content": "- Rediseño completo de popups y panel de login con estilo glassmorphic moderno, mejores botones y espaciado.\n- Se reemplazaron todas las fuentes hardcodeadas por una variable CSS (--font-family-base) para facilitar la personalización.\n- Nueva ventana de consola integrada con mejor gestión de logs, limpieza y comunicación IPC.\n- Dependencias actualizadas (minecraft-java-core, javascript-obfuscator, etc.) para mayor seguridad y compatibilidad.\n- Mejorada la ofuscación del código en producción y añadido splash screen al iniciar.\n- Pequeños retoques de UI/UX y limpieza de código.",
+    "author": "SantiAgüero",
+    "publish_date": "2025-12-08 00:00:00"
+  },
+  {
     "title": "Actualización 1.0.4",
     "content": "- Migracion de la API. \n - Normalizados metadatos de instancia. \n - Añadido soporte para nuevos endpoints de archivos y mejorada la construcción de URLs de descarga en paneles y utilidades.",
     "author": "SantiAgüero",
