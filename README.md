@@ -23,12 +23,21 @@ For production runs use `npm start` (after `npm ci --omit=dev`).
 | `HOST`      | `0.0.0.0` | Bind address (set to `127.0.0.1` for local-only runs). |
 | `CORS_ORIGIN` | `*` | Comma separated list of allowed origins or `*` to allow all. |
 | `TRUST_PROXY` | `true` | Enables Express proxy awareness behind reverse proxies (set to `false` if not proxied). |
-| `BASE_PATH` | *(empty)* | Optional path prefix (e.g. `/v1`) that the API is mounted under.
+| `BASE_PATH` | *(empty)* | Optional path prefix (e.g. `/v1`) that the API is mounted under. |
+| `GOOGLE_DRIVE_FILES_FOLDER_ID` | *(unset)* | When present, enables the Google Drive backend. Set this to the folder ID that mirrors `launcher/files`. |
+| `GOOGLE_DRIVE_FILES_PATH` | *(empty)* | Relative path inside the Drive folder that contains `launcher/files` (e.g. `launcher/files`). Leave empty if the folder ID already points to that directory. |
+| `GOOGLE_DRIVE_CLIENT_EMAIL` | *(unset)* | Service account email with read access to the Drive folder (required when Drive backend is enabled). |
+| `GOOGLE_DRIVE_PRIVATE_KEY` | *(unset)* | Multiline private key for the service account. Use literal `\n` escapes or provide `GOOGLE_DRIVE_PRIVATE_KEY_BASE64` instead. |
+| `GOOGLE_DRIVE_PRIVATE_KEY_BASE64` | *(unset)* | Base64 encoded variant of the previous field. Useful when your platform cannot handle multiline env vars. |
+| `GOOGLE_DRIVE_INSTANCES_FOLDER_ID` | *(optional)* | Override the `instances` directory ID if it is stored outside `GOOGLE_DRIVE_FILES_FOLDER_ID`. |
+| `GOOGLE_DRIVE_INSTANCES_PATH` | *(optional)* | Relative path to the `instances` folder (defaults to `${GOOGLE_DRIVE_FILES_PATH}/instances`). |
+| `GOOGLE_DRIVE_CACHE_TTL_MS` | `60000` | Metadata cache TTL for Drive directory listings (in milliseconds). |
 
 ## API surface
 - `GET ${BASE_PATH}/healthz` – liveness probe.
 - `GET ${BASE_PATH}/launcher/files` – returns the available instances with metadata from `instances.json`.
-- `GET ${BASE_PATH}/launcher/files?instance=<name>` – lists the files that belong to the requested instance, including SHA-1 hashes and byte sizes.
+- `GET ${BASE_PATH}/launcher/files?instance=<name>` – lists the files that belong to the requested instance, including hashes (`hashAlgorithm` tells you whether it is SHA-1 or MD5) and byte sizes.
+- `GET ${BASE_PATH}/launcher/files/download?id=<fileId>&path=<relativePath>` – when the Google Drive backend is enabled, this endpoint streams each file from Drive instead of the static filesystem.
 - Static assets under `${BASE_PATH}/launcher/...` are served directly from the `launcher` folder, preserving the expected directory structure for the launcher.
 
 ## Managing instances
@@ -36,6 +45,17 @@ For production runs use `npm start` (after `npm ci --omit=dev`).
 - Update `launcher/config/instances.json` to mirror the metadata previously handled in `php/instances.php` (whitelists, loader details, ignored folders, etc.).
 - The API automatically reloads the JSON metadata whenever the file timestamp changes; no restart is required after edits.
 - Legacy PHP scripts are no longer required at runtime—the Express handlers return the same payloads directly.
+
+### Using Google Drive storage
+When the repository becomes too heavy to redeploy on each change, you can host the downloadable payloads on Google Drive and let the API proxy them:
+
+1. Create a Google Cloud project and a service account with the *Drive API* enabled. Download its JSON key.
+2. Share the Drive folder that contains your launcher files with the service-account email (reader access is enough). Note the folder ID from the Drive URL and export it via `GOOGLE_DRIVE_FILES_FOLDER_ID`. If the ID corresponds to a higher-level directory (e.g. `Voxelite`), set `GOOGLE_DRIVE_FILES_PATH=launcher/files` so the API knows where the payloads live inside that folder.
+3. Provide the credentials through `GOOGLE_DRIVE_CLIENT_EMAIL` and either `GOOGLE_DRIVE_PRIVATE_KEY` (using `\n` escapes) or `GOOGLE_DRIVE_PRIVATE_KEY_BASE64`.
+4. Keep the same layout as `launcher/files` inside Drive. If you still rely on multiple instances, create an `instances` subfolder (or set `GOOGLE_DRIVE_INSTANCES_PATH` / `GOOGLE_DRIVE_INSTANCES_FOLDER_ID`) and add `instances/<Name>` directories under it.
+5. Deploy the API as usual—only metadata and config files live in the container. Uploading or updating modpacks now only requires copying files into Drive; the launcher will fetch them through the `/launcher/files/download` proxy.
+
+If you leave `GOOGLE_DRIVE_FILES_FOLDER_ID` undefined the server falls back to the local filesystem, so development environments can continue to rely on the checked-in `launcher/files` tree.
 
 ## Docker and Dokploy
 An optimised Alpine based image is provided via the root `Dockerfile`.

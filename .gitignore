@@ -20,4 +20,6 @@ coverage/
 dist/
 .tmp/
 
+keys
+
 README.md
