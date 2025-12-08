@@ -370,11 +370,18 @@ async function buildDriveFileListing(relativeDir, req) {
       entry.id
     )}&path=${encodeURIComponent(queryPath)}`;
 
+    const hash = entry.sha1Checksum ?? entry.md5Checksum ?? null;
+    const hashAlgorithm = entry.sha1Checksum
+      ? 'sha1'
+      : entry.md5Checksum
+      ? 'md5'
+      : null;
+
     items.push({
       url,
       size: entry.size,
-      hash: entry.md5Checksum ?? null,
-      hashAlgorithm: entry.md5Checksum ? 'md5' : null,
+      hash,
+      hashAlgorithm,
       path: entry.path
     });
   }
@@ -731,7 +738,7 @@ async function listDriveChildren(folderId) {
     const response = await driveContext.drive.files.list({
       q: `'${folderId}' in parents and trashed = false`,
       fields:
-        'nextPageToken, files(id, name, mimeType, size, md5Checksum, modifiedTime)',
+        'nextPageToken, files(id, name, mimeType, size, md5Checksum, sha1Checksum, modifiedTime)',
       orderBy: 'name_natural',
       pageSize: 1000,
       supportsAllDrives: true,
@@ -789,6 +796,7 @@ async function scanDriveFiles(folderId, prefix = '') {
       path: relativePath,
       size: Number.isNaN(sizeValue) ? 0 : sizeValue,
       md5Checksum: entry.md5Checksum || null,
+      sha1Checksum: entry.sha1Checksum || null,
       mimeType: entry.mimeType || 'application/octet-stream'
     });
 
@@ -809,7 +817,8 @@ function rememberDriveFileMetadata(entry) {
     name: entry.name || 'download.bin',
     mimeType: entry.mimeType || 'application/octet-stream',
     size: Number.isNaN(sizeValue) ? 0 : sizeValue,
-    md5Checksum: entry.md5Checksum || null
+    md5Checksum: entry.md5Checksum || null,
+    sha1Checksum: entry.sha1Checksum || null
   };
 
   driveContext.cache.fileMetadata.set(entry.id, {
@@ -832,7 +841,7 @@ async function getDriveFileMetadata(fileId) {
 
   const response = await driveContext.drive.files.get({
     fileId,
-    fields: 'id, name, mimeType, size, md5Checksum',
+    fields: 'id, name, mimeType, size, md5Checksum, sha1Checksum',
     supportsAllDrives: true
   });
 
@@ -843,7 +852,8 @@ async function getDriveFileMetadata(fileId) {
     name: data.name || 'download.bin',
     mimeType: data.mimeType || 'application/octet-stream',
     size: Number.isNaN(sizeValue) ? 0 : sizeValue,
-    md5Checksum: data.md5Checksum || null
+    md5Checksum: data.md5Checksum || null,
+    sha1Checksum: data.sha1Checksum || null
   };
 
   driveContext.cache.fileMetadata.set(fileId, {
