@@ -1,18 +1,24 @@
 [
   {
-    "title": "Actualización 1.1.3",
+    "title": "Modpack 1.2.0",
+    "content": "- Se agregó Serene Seasons. \n - Se agregó Corpse. \n - Se agregó Tough as Nails.",
+    "author": "SantiAgüero",
+    "publish_date": "2025-12-09 15:51:00"
+  },
+  {
+    "title": "Actualización 1.1.3-hotfix",
     "content": "- Integración completa de Discord Rich Presence: muestra el jugador y la instancia seleccionados en tu estado de Discord.\n- La presencia se actualiza automáticamente al cambiar de cuenta o instancia.\n- Nuevos módulos dedicados para gestión fiable del cliente RPC y seguimiento de contexto.\n- Corrección en el instalador de Forge, mejor manejo de errores en copias de archivos bajo Windows.",
     "author": "SantiAgüero",
     "publish_date": "2025-12-08 00:00:00"
   },
   {
-    "title": "Actualización 1.1.2",
+    "title": "Actualización 1.1.2-hotfix",
     "content": "- Migración automática de la base de datos al iniciar el launcher (pasa del antiguo directorio databases/ a la ubicación correcta).\n- Se elimina automáticamente el directorio antiguo una vez completada la migración.\n- Resolución de rutas de la base de datos centralizada mediante nuevo handler IPC (más fiable en Windows, macOS y Linux).\n- Refactor completo del módulo de base de datos: código más limpio, legible y con serialización/deserialización mejorada.\n- Mejoras internas de estabilidad; sin cambios visibles en la interfaz.",
     "author": "SantiAgüero",
     "publish_date": "2025-12-08 00:00:00"
   },
   {
-    "title": "Actualización 1.1.1",
+    "title": "Actualización 1.1.0",
     "content": "- Rediseño completo de popups y panel de login con estilo glassmorphic moderno, mejores botones y espaciado.\n- Se reemplazaron todas las fuentes hardcodeadas por una variable CSS (--font-family-base) para facilitar la personalización.\n- Nueva ventana de consola integrada con mejor gestión de logs, limpieza y comunicación IPC.\n- Dependencias actualizadas (minecraft-java-core, javascript-obfuscator, etc.) para mayor seguridad y compatibilidad.\n- Mejorada la ofuscación del código en producción y añadido splash screen al iniciar.\n- Pequeños retoques de UI/UX y limpieza de código.",
     "author": "SantiAgüero",
     "publish_date": "2025-12-08 00:00:00"
