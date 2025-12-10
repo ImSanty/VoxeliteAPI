@@ -1,5 +1,11 @@
 [
   {
+    "title": "Modpack 1.2.0",
+    "content": "- Se agregó Serene Seasons. \n - Se agregó Corpse. \n - Se agregó Tough as Nails.",
+    "author": "SantiAgüero",
+    "publish_date": "2025-12-09 15:51:00"
+  },
+  {
     "title": "Actualización 1.1.3-hotfix",
     "content": "- Integración completa de Discord Rich Presence: muestra el jugador y la instancia seleccionados en tu estado de Discord.\n- La presencia se actualiza automáticamente al cambiar de cuenta o instancia.\n- Nuevos módulos dedicados para gestión fiable del cliente RPC y seguimiento de contexto.\n- Corrección en el instalador de Forge, mejor manejo de errores en copias de archivos bajo Windows.",
     "author": "SantiAgüero",
