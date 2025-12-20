@@ -1,5 +1,11 @@
 [
   {
+    "title": "Modpack 1.4.0",
+    "content": "- Se arreglo un bug que causaba que el mapa no guardara datos \n - Se arreglo un bug que causaba que los items de la segunda mano no se stackeen \n - Se agregó Pick Up Notifier. \n - Se agregó Universal Bone Meal. \n - Se agregó In-game Account Switching. \n - Se agregó Cosmetic Armor. \n - Se agregó Nyf's Spiders.",
+    "author": "SantiAgüero",
+    "publish_date": "2025-12-20 00:13:00"
+  },
+  {
     "title": "Modpack 1.3.0",
     "content": "- Se agregó TreeChop.",
     "author": "SantiAgüero",
