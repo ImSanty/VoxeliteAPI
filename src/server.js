@@ -60,6 +60,11 @@ router.get('/healthz', (req, res) => {
   res.json({ status: 'ok' });
 });
 
+function setNoStore(res) {
+  if (!res || typeof res.set !== 'function') return;
+  res.set('Cache-Control', 'no-store, must-revalidate');
+}
+
 router.get(
   ['/launcher/files', '/launcher/files/index.php'],
   async (req, res, next) => {
@@ -73,6 +78,7 @@ router.get(
           : 'null';
 
       if (instanceParam === '/' || instanceParam.startsWith('.')) {
+        setNoStore(res);
         return res.json([]);
       }
 
@@ -82,17 +88,20 @@ router.get(
 
       if (!hasInstances) {
         const listing = await buildFileListing('.', req);
+        setNoStore(res);
         return res.json(listing);
       }
 
       if (instanceParam === 'null') {
         const instances = await buildInstanceList(req);
+        setNoStore(res);
         return res.json(instances);
       }
 
       const safeInstance = sanitizeInstanceName(instanceParam);
 
       if (!safeInstance) {
+        setNoStore(res);
         return res.json([]);
       }
 
@@ -100,6 +109,7 @@ router.get(
         path.posix.join('instances', safeInstance),
         req
       );
+      setNoStore(res);
       return res.json(listing);
     } catch (error) {
       next(error);
@@ -142,6 +152,7 @@ app.use(
     fallthrough: true,
     setHeaders: (res, filePath) => {
       if (filePath.endsWith('.json')) {
+        setNoStore(res);
         res.type('application/json');
       }
     }
@@ -185,7 +196,6 @@ function configureTrustProxy(expressApp, value) {
 
   if (!Number.isNaN(numeric)) {
     expressApp.set('trust proxy', numeric);
-    return;
   }
 
   expressApp.set('trust proxy', value);
