@@ -1,5 +1,11 @@
 [
   {
+    "title": "Modpack 2.0.0",
+    "content": "- Se actualizó a Create 6 y se eliminaron Add-on por problemas de incompatibilidad. \n - Se eliminó Create Big Cannons: Advanced Technologies. \n - Se eliminó Create Big Cannons: Modern Warfare. \n - Se eliminó ClockworkAdditions.  \n - Se eliminó Copiescats. \n - Se eliminó Create: Dreams and Desire. \n - Se eliminó Create: Interactive. \n - Se eliminó Create: Propulsion. \n - Se eliminó Create: Design n' Decor. \n - Se eliminó VSEureka. \n - Se eliminó VSTournament. \n - Se eliminó WarriumVS \n - Se eliminó Warium Additions",
+    "author": "SantiAgüero",
+    "publish_date": "2025-12-28 15:51:00"
+  },
+  {
     "title": "Modpack 1.4.0",
     "content": "- Se arregló un bug que causaba que el mapa no guardara datos. \n - Se arregló un bug que causaba que los items de la segunda mano no se stackeen. \n - Se arregló un bug que causaba que las entidades dejaran de renderizarse a 64 bloques. \n - Se agregó Pick Up Notifier. \n - Se agregó Universal Bone Meal. \n - Se agregó In-game Account Switching. \n - Se agregó Cosmetic Armor. \n - Se agregó Nyf's Spiders. \n - Se agregó Ping Wheel.",
     "author": "SantiAgüero",
