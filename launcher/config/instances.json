@@ -23,7 +23,7 @@
       "optionsof.txt"
     ],
     "whitelist": [],
-    "whitelistActive": true,
+    "whitelistActive": false,
     "status": {
       "ip": "ultra1.minehost.pro",
       "port": 25432
