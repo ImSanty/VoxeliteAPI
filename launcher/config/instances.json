@@ -23,7 +23,7 @@
       "optionsof.txt"
     ],
     "whitelist": [],
-    "whitelistActive": false,
+    "whitelistActive": true,
     "status": {
       "ip": "ultra1.minehost.pro",
       "port": 25432
@@ -37,7 +37,7 @@
     },
     "verify": false,
     "ignored": [],
-    "whitelistActive": true,
+    "whitelistActive": false,
     "whitelist": ["ImSanty"],
     "status": {
       "ip": "mc.hypixel.net",
@@ -52,7 +52,7 @@
     },
     "verify": false,
     "ignored": [],
-    "whitelistActive": true,
+    "whitelistActive": false,
     "whitelist": ["ImSanty"],
     "status": {
       "ip": "test.minecraft.net",
