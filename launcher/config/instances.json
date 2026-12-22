@@ -55,11 +55,6 @@
     "verify": false,
     "ignored": [],
     "whitelistActive": false,
-    "whitelist": ["ImSanty"],
-    "status": {
-      "ip": "test.minecraft.net",
-      "port": 25565,
-      "nameServer": "Minecraft Test"
-    }
+    "whitelist": ["ImSanty"]
   }
 }
