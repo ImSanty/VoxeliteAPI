@@ -21,6 +21,95 @@ async function main() {
 
   console.log(`  ↳ status: ${health.status}`);
 
+  const presenceUrl = `${apiBase}/launcher/presence`;
+  const smokeUuid = '0123456789abcdef0123456789abcdef';
+
+  await step('Presence upsert', async () => {
+    const response = await fetch(presenceUrl, {
+      method: 'PUT',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        uuid: smokeUuid,
+        name: 'SmokeTest',
+        instance: 'smoke',
+        state: 'idle'
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`PUT presence failed: ${response.status} ${response.statusText}`);
+    }
+
+    const json = await response.json();
+    if (json.ok !== true) {
+      throw new Error(`Expected { ok: true }, got ${JSON.stringify(json)}`);
+    }
+  });
+
+  await step('Presence listing includes smoke player', async () => {
+    const payload = await fetchJson(presenceUrl, 'GET presence');
+
+    if (!Array.isArray(payload.players)) {
+      throw new Error('Presence listing should expose a players array');
+    }
+
+    const found = payload.players.find((player) => player.uuid === smokeUuid);
+    if (!found) {
+      throw new Error('Smoke player missing from presence listing');
+    }
+    if (found.name !== 'SmokeTest' || found.state !== 'idle' || found.instance !== 'smoke') {
+      throw new Error(`Unexpected smoke entry: ${JSON.stringify(found)}`);
+    }
+  });
+
+  await step('Presence rejects invalid state', async () => {
+    const response = await fetch(presenceUrl, {
+      method: 'PUT',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ uuid: smokeUuid, name: 'SmokeTest', state: 'nope' })
+    });
+
+    if (response.status !== 400) {
+      throw new Error(`Expected 400 for invalid state, got ${response.status}`);
+    }
+  });
+
+  await step('Presence update changes state', async () => {
+    await fetch(presenceUrl, {
+      method: 'PUT',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ uuid: smokeUuid, name: 'SmokeTest', state: 'playing' })
+    });
+
+    const payload = await fetchJson(presenceUrl, 'GET presence');
+    const found = payload.players.find((player) => player.uuid === smokeUuid);
+    if (!found || found.state !== 'playing') {
+      throw new Error('State update not reflected in listing');
+    }
+  });
+
+  await step('Presence delete removes player', async () => {
+    const removeResponse = await fetch(`${presenceUrl}?uuid=${smokeUuid}`, {
+      method: 'DELETE'
+    });
+
+    if (!removeResponse.ok) {
+      throw new Error(`DELETE presence failed: ${removeResponse.status}`);
+    }
+
+    const payload = await fetchJson(presenceUrl, 'GET presence');
+    if (payload.players.some((player) => player.uuid === smokeUuid)) {
+      throw new Error('Deleted player still present in listing');
+    }
+
+    const repeatResponse = await fetch(`${presenceUrl}?uuid=${smokeUuid}`, {
+      method: 'DELETE'
+    });
+    if (!repeatResponse.ok) {
+      throw new Error(`Repeated DELETE should be idempotent, got ${repeatResponse.status}`);
+    }
+  });
+
   const instances = await step('Instances listing', async () => {
     const payload = await fetchJson(
       `${apiBase}/launcher/files`,

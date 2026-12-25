@@ -52,6 +52,7 @@ app.use(
   })
 );
 app.use(compression());
+app.use(express.json({ limit: '128kb' }));
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
 const router = express.Router();
@@ -59,6 +60,142 @@ const router = express.Router();
 router.get('/healthz', (req, res) => {
   res.json({ status: 'ok' });
 });
+
+// ---------------------------------------------------------------------------
+// Presence: estado efimero entre clientes (en memoria, sin persistencia).
+// Cada launcher hace PUT de su propia presencia (uuid/name/instance/state/
+// head), heartbeat cada 30s; las entries mas viejas que PRESENCE_TTL_MS se
+// consideran offline y se podan (sweep periodico + filtrado en GET).
+// ---------------------------------------------------------------------------
+
+const PRESENCE_TTL_MS = readBoundedInt(process.env.PRESENCE_TTL_MS, 90000, 5000);
+const PRESENCE_MAX_ENTRIES = readBoundedInt(process.env.PRESENCE_MAX_ENTRIES, 500, 1);
+const presenceStore = new Map();
+
+router.put('/launcher/presence', (req, res) => {
+  const parsed = parsePresenceBody(req.body);
+  if (parsed.error) {
+    return res.status(400).json({ error: parsed.error });
+  }
+  if (!presenceStore.has(parsed.uuid) && presenceStore.size >= PRESENCE_MAX_ENTRIES) {
+    evictOldestPresence();
+  }
+  presenceStore.set(parsed.uuid, { ...parsed, updatedAt: Date.now() });
+  res.json({ ok: true });
+});
+
+router.delete('/launcher/presence', (req, res) => {
+  const fromQuery = getFirstQueryValue(req.query.uuid);
+  const fromBody = typeof req.body?.uuid === 'string' ? req.body.uuid : '';
+  const uuid = normalizeUuid(fromQuery || fromBody);
+  if (uuid) {
+    presenceStore.delete(uuid);
+  }
+  res.json({ ok: true });
+});
+
+router.get('/launcher/presence', (req, res) => {
+  const now = Date.now();
+  const players = [];
+  for (const entry of presenceStore.values()) {
+    if (now - entry.updatedAt <= PRESENCE_TTL_MS) {
+      players.push(entry);
+    }
+  }
+  players.sort((a, b) => a.name.localeCompare(b.name));
+
+  const fingerprint = crypto
+    .createHash('sha1')
+    .update(JSON.stringify(players.map((p) => [p.uuid, p.updatedAt, p.state, p.instance])))
+    .digest('hex');
+  const etag = `"${fingerprint}"`;
+
+  if (req.get('if-none-match') === etag) {
+    res.set('ETag', etag);
+    return res.status(304).end();
+  }
+
+  setNoStore(res);
+  res.set('ETag', etag);
+  res.json({ players, count: players.length, serverTime: now });
+});
+
+const presenceSweep = setInterval(prunePresence, 30000);
+presenceSweep.unref();
+
+function prunePresence() {
+  const cutoff = Date.now() - PRESENCE_TTL_MS;
+  for (const [uuid, entry] of presenceStore) {
+    if (entry.updatedAt < cutoff) {
+      presenceStore.delete(uuid);
+    }
+  }
+}
+
+function evictOldestPresence() {
+  let oldestUuid = null;
+  let oldestAt = Infinity;
+  for (const [uuid, entry] of presenceStore) {
+    if (entry.updatedAt < oldestAt) {
+      oldestAt = entry.updatedAt;
+      oldestUuid = uuid;
+    }
+  }
+  if (oldestUuid) {
+    presenceStore.delete(oldestUuid);
+  }
+}
+
+function normalizeUuid(value) {
+  if (typeof value !== 'string') {
+    return null;
+  }
+  const compact = value.trim().toLowerCase().replace(/-/gu, '');
+  return /^[0-9a-f]{32}$/u.test(compact) ? compact : null;
+}
+
+function parsePresenceBody(body) {
+  if (!body || typeof body !== 'object') {
+    return { error: 'Missing JSON body' };
+  }
+  const uuid = normalizeUuid(body.uuid);
+  if (!uuid) {
+    return { error: 'Invalid uuid (expected 32 hex characters)' };
+  }
+  const name = typeof body.name === 'string' ? body.name.trim() : '';
+  if (name.length === 0 || name.length > 16) {
+    return { error: 'Name must be 1..16 characters' };
+  }
+  if (/[\u0000-\u001f\u007f]/u.test(name)) {
+    return { error: 'Name contains control characters' };
+  }
+  if (body.state !== 'playing' && body.state !== 'idle') {
+    return { error: 'State must be "playing" or "idle"' };
+  }
+  let instance = typeof body.instance === 'string' ? body.instance.trim() : '';
+  if (instance.length > 64) {
+    instance = instance.slice(0, 64);
+  }
+  let head = typeof body.head === 'string' ? body.head.trim() : '';
+  if (head.length > 65536 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(head)) {
+    head = '';
+  }
+  return {
+    uuid,
+    name,
+    instance: instance || null,
+    state: body.state,
+    head: head || null
+  };
+}
+
+function readBoundedInt(value, fallback, min) {
+  const parsed = Number.parseInt(value, 10);
+  if (Number.isNaN(parsed) || parsed < min) {
+    return fallback;
+  }
+  return parsed;
+}
 
 function setNoStore(res) {
   if (!res || typeof res.set !== 'function') return;
@@ -164,6 +301,9 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
+  if (err?.type === 'entity.parse.failed' || err?.status === 400) {
+    return res.status(400).json({ error: 'Invalid JSON body' });
+  }
   console.error(err);
   res.status(500).json({ error: 'Internal Server Error' });
 });

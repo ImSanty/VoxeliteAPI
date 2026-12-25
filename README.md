@@ -42,12 +42,17 @@ The script hits `/healthz`, `/launcher/files`, a static config file, and (when a
 | `GOOGLE_DRIVE_INSTANCES_FOLDER_ID` | *(optional)* | Override the `instances` directory ID if it is stored outside `GOOGLE_DRIVE_FILES_FOLDER_ID`. |
 | `GOOGLE_DRIVE_INSTANCES_PATH` | *(optional)* | Relative path to the `instances` folder (defaults to `${GOOGLE_DRIVE_FILES_PATH}/instances`). |
 | `GOOGLE_DRIVE_CACHE_TTL_MS` | `60000` | Metadata cache TTL for Drive directory listings (in milliseconds). |
+| `PRESENCE_TTL_MS` | `90000` | How long a presence entry stays live without a refresh before it is treated as offline (minimum 5000). |
+| `PRESENCE_MAX_ENTRIES` | `500` | Maximum number of presence entries kept in memory (oldest evicted first). |
 
 ## API surface
 - `GET ${BASE_PATH}/healthz` – liveness probe.
 - `GET ${BASE_PATH}/launcher/files` – returns the available instances with metadata from `instances.json`.
 - `GET ${BASE_PATH}/launcher/files?instance=<name>` – lists the files that belong to the requested instance, including hashes (`hashAlgorithm` tells you whether it is SHA-1 or MD5) and byte sizes.
 - `GET ${BASE_PATH}/launcher/files/download?id=<fileId>&path=<relativePath>` – when the Google Drive backend is enabled, this endpoint streams each file from Drive instead of the static filesystem.
+- `PUT ${BASE_PATH}/launcher/presence` – upserts the caller's presence (`uuid`, `name` 1–16 chars, `instance`, `state` `playing|idle`, optional `head` base64 ≤64 KB). Entries are kept in memory and expire after `PRESENCE_TTL_MS` without a refresh.
+- `DELETE ${BASE_PATH}/launcher/presence?uuid=<uuid>` – removes the caller's presence (idempotent).
+- `GET ${BASE_PATH}/launcher/presence` – lists live players (`{ players, count, serverTime }`), dropping entries older than the TTL; supports `ETag`/`If-None-Match` (304 when unchanged).
 - Static assets under `${BASE_PATH}/launcher/...` are served directly from the `launcher` folder, preserving the expected directory structure for the launcher.
 
 ## Managing instances
