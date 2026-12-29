@@ -180,12 +180,19 @@ function parsePresenceBody(body) {
   if (head.length > 65536 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(head)) {
     head = '';
   }
+  // dataDir: dónde guarda datos el cliente (lo decide el cliente, no el config
+  // remoto) — se registra tal cual, acotado.
+  let dataDir = typeof body.dataDir === 'string' ? body.dataDir.trim() : '';
+  if (dataDir.length > 200) {
+    dataDir = dataDir.slice(0, 200);
+  }
   return {
     uuid,
     name,
     instance: instance || null,
     state: body.state,
-    head: head || null
+    head: head || null,
+    dataDir: dataDir || null
   };
 }
 
