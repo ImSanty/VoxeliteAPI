@@ -23,8 +23,8 @@
       "XaeroWaypoints",
       "options.txt"
     ],
-    "whitelistActive": false,
-    "whitelist": [],
+    "whitelistActive": true,
+    "whitelist": ["ImSanty"],
     "status": {
       "ip": "test.mc.host",
       "port": 11111,
